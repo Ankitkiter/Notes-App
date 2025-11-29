@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Notes App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LEFT CONTROLS -->
+  <div class="left-controls" aria-hidden="false">
+    <button id="btnAdd" class="round" title="New">+</button>
+    <button id="btnPrev" class="round" title="Previous">↑</button>
+    <button id="btnNext" class="round" title="Next">↓</button>
+  </div>
+
+  <!-- CENTER STAGE -->
+  <main class="stage">
+    <div id="cardWrap" class="card-wrap" role="region" aria-live="polite"></div>
+  </main>
+
+  <!-- RIGHT DOTS -->
+  <div class="right-dots" aria-hidden="false">
+    <button class="dot" data-color="black" style="background:#0b0b0b" title="Black"></button>
+    <button class="dot" data-color="purple" style="background:#6b2fb8" title="Purple"></button>
+    <button class="dot" data-color="brown" style="background:#7b3f2a" title="Brown"></button>
+    <button class="dot" data-color="teal" style="background:#0aa89e" title="Teal"></button>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <h3 id="modalTitle">New Call</h3>
+
+      <label>Image URL</label>
+      <input id="m_img" type="url" placeholder="https://example.com/photo.jpg">
+
+      <label>Full name</label>
+      <input id="m_name" type="text" placeholder="e.g., Harsh">
+
+      <label>Home town</label>
+      <input id="m_town" type="text" placeholder="e.g., Bhopal">
+
+      <label>Purpose</label>
+      <input id="m_purpose" type="text" placeholder="e.g., Call for Enquiry">
+
+      <label>Category</label>
+      <div class="radios">
+        <label><input type="radio" name="m_cat" value="Emergency"> Emergency</label>
+        <label><input type="radio" name="m_cat" value="Important"> Important</label>
+        <label><input type="radio" name="m_cat" value="Urgent"> Urgent</label>
+        <label><input type="radio" name="m_cat" value="No Rush" checked> No Rush</label>
+      </div>
+
+      <div class="modal-actions">
+        <button id="m_save" class="btn primary">Save</button>
+        <button id="m_cancel" class="btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

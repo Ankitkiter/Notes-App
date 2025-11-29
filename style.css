@@ -1,0 +1,183 @@
+:root{
+  --bg: #262626;
+  --panel: rgba(30,30,30,0.95);
+  --glass-border: rgba(255,255,255,0.06);
+  --muted: #bdbdbd;
+  --shadow-heavy: 0 14px 36px rgba(0,0,0,0.55);
+  --shadow-card: 0 12px 32px rgba(0,0,0,0.65);
+}
+
+/* Base */
+* { box-sizing: border-box; }
+html,body { height:100%; }
+body{
+  
+  margin:0;
+  font-family: Inter, system-ui, Arial, sans-serif;
+  background:var(--bg);
+  color:#fff;
+  overflow:hidden;
+}
+
+/* Left controls — tightened spacing & lighter shadow */
+.left-controls{
+  position:fixed;
+  left:4.5%;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  gap:12px; /* reduced gap for tighter look */
+  z-index:80;
+}
+.round{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:rgba(0,0,0,0.56);
+  border:1px solid var(--glass-border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-weight:700;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow: var(--shadow-heavy);
+  backdrop-filter: blur(6px);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.round:active{ transform: scale(.98); box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+
+/* Right color dots (slightly bigger / tighter) */
+.right-dots{
+  position:fixed;
+  right:4.5%;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  gap:12px; /* reduced gap */
+  z-index:80;
+}
+.dot{
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  border:1px solid var(--glass-border);
+  cursor:pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.dot:active{ transform: scale(.95); }
+
+/* Center stage */
+.stage{
+  width:100%;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+}
+.card-wrap{
+  width:420px;
+  height:230px;
+  pointer-events:auto;
+  position:relative;
+  z-index:50;
+}
+
+/* Main card (tighter padding, slightly reduced shadow for cleaner look) */
+.card{
+  width:400px;
+  height:180px;
+  margin:0 auto;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-radius:12px;
+  padding:16px; /* slight reduction for more compact feel */
+  border:1px solid rgba(255,255,255,0.04);
+  box-shadow: var(--shadow-card);
+  position:relative;
+  overflow:visible;
+}
+
+/* 4-Layer Fake Stacked Shadows — optimized sizes and transitions */
+.card .stack-layers{
+  position:absolute;
+  left:14px;
+  right:14px;
+  bottom:-10px;       /* slightly lower so layers are visible */
+  height:56px;        /* increased to comfortably hold 4 layers */
+  pointer-events:none;
+}
+.card .stack-layers .layer{
+  position:absolute;
+  left:0; right:0;
+  height:10px;        /* each layer height */
+  border-radius:8px;
+  background: rgba(0,0,0,0.14);
+  border: 1px solid rgba(255,255,255,0.02);
+  transition: transform .18s ease, opacity .18s ease;
+}
+
+/* layer placements (clean offsets, slightly softer opacities) */
+.card .stack-layers .l1 { bottom: 0px;  transform: translateY(6px);  opacity: 0.96; }
+.card .stack-layers .l2 { bottom: 0px;  transform: translateY(14px); opacity: 0.78; }
+.card .stack-layers .l3 { bottom: 0px;  transform: translateY(22px); opacity: 0.62; }
+.card .stack-layers .l4 { bottom: 0px;  transform: translateY(30px); opacity: 0.46; }
+
+/* Card content (tightened) */
+.card .head{ display:flex; gap:10px; align-items:center; }
+.avatar{ width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,255,255,0.06); }
+.title{ font-size:19px; font-weight:700; margin:0; }
+.row{ display:flex; justify-content:space-between; margin-top:8px; font-size:13px; opacity:0.95; }
+.actions{ display:flex; gap:12px; margin-top:12px; }
+.call-btn{ background:#000; color:#fff; padding:8px 12px; border-radius:10px; border:none; cursor:pointer; }
+
+/* color accent */
+.card.color-black{ border-left:6px solid #0b0b0b; }
+.card.color-purple{ border-left:6px solid #6b2fb8; }
+.card.color-brown{ border-left:6px solid #7b3f2a; }
+.card.color-teal{ border-left:6px solid #0aa89e; }
+
+/* Modal (optimized for mobile & desktop) */
+.modal{
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,0.55);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  overflow-y:auto;
+  -webkit-overflow-scrolling: touch;
+  z-index:200;
+}
+.modal-card{
+  width:100%;
+  max-width:420px;
+  background:var(--panel);
+  padding:18px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.05);
+  box-shadow: 0 18px 48px rgba(0,0,0,0.65);
+  max-height:92vh;
+  overflow-y:auto;
+}
+.modal-card label{ display:block; margin-top:12px; font-size:13px; opacity:0.9; }
+.modal-card input{ width:100%; padding:10px; margin-top:8px; border-radius:8px; border:none; background:#2b2b2b; color:#fff; }
+.modal-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:14px; }
+.btn{ padding:8px 12px; border-radius:8px; border:none; cursor:pointer; }
+.btn.primary{ background:#000; color:#fff; }
+
+/* responsive tweaks */
+@media (max-width:900px){
+  .card-wrap{ width:360px; height:210px; }
+  .card{ width:340px; height:160px; padding:14px; }
+  .left-controls{ left:3%; }
+  .right-dots{ right:3%; }
+}
+@media (max-width:600px){
+  .left-controls, .right-dots{ display:none; }
+  body{ overflow:auto; } /* allow page scrolling on small screens */
+}
